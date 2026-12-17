@@ -1,0 +1,78 @@
+{
+  "manifest_version": 3,
+  "name": "五档糖分进化 · 豆包皮肤",
+  "version": "1.0.0",
+  "description": "给豆包输入框加上五档糖分进化滑块与角色皮肤，关闭即恢复原生外观。",
+  "icons": {
+    "16": "assets/03-懂豆.png",
+    "48": "assets/03-懂豆.png",
+    "128": "assets/03-懂豆.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "chrome://doubao-chat/*",
+        "chrome://doubaowork-chat/*",
+        "chrome://doubao-office/*",
+        "chrome://doubao-home/*",
+        "chrome://doubao-launcher/*",
+        "chrome://doubaowork-launcher/*",
+        "chrome://doubao-settings/*",
+        "chrome://doubao-side-panel/*",
+        "chrome://doubao-agent-task/*",
+        "chrome://dola-chat/*",
+        "https://www.doubao.com/*",
+        "https://doubao.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/*.png"
+      ],
+      "matches": [
+        "chrome://doubao-chat/*",
+        "chrome://doubaowork-chat/*",
+        "chrome://doubao-office/*",
+        "chrome://doubao-home/*",
+        "chrome://doubao-launcher/*",
+        "chrome://doubaowork-launcher/*",
+        "chrome://doubao-settings/*",
+        "chrome://doubao-side-panel/*",
+        "chrome://doubao-agent-task/*",
+        "chrome://dola-chat/*",
+        "https://www.doubao.com/*",
+        "https://doubao.com/*"
+      ]
+    }
+  ],
+  "host_permissions": [
+    "chrome://doubao-chat/*",
+    "chrome://doubaowork-chat/*",
+    "chrome://doubao-office/*",
+    "chrome://doubao-home/*",
+    "chrome://doubao-launcher/*",
+    "chrome://doubaowork-launcher/*",
+    "chrome://doubao-settings/*",
+    "chrome://doubao-side-panel/*",
+    "chrome://doubao-agent-task/*",
+    "chrome://dola-chat/*",
+    "https://www.doubao.com/*",
+    "https://doubao.com/*"
+  ],
+  "permissions": [
+    "scripting",
+    "tabs"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}

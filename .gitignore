@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+._*
+
+# 本地浏览器状态备份（含个人配置，切勿上传）
+backup/
+
+# 调试与临时截图 / 原始生成图
+Gemini_Generated_Image_*.jpeg
+skin-ui/extension-test*.png
+skin-ui/slider-refs.*

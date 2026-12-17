@@ -1,0 +1,11 @@
+{
+  "theme": "五档糖分进化",
+  "canvas": 1024,
+  "tiers": [
+    {"level": 1, "mode": "较快", "name": "呆豆", "source": "tiers/01-较快.jpeg", "png": "tiers-png/01-呆豆.png", "pose": "流口水、眼神放空"},
+    {"level": 2, "mode": "均衡", "name": "乖豆", "source": "tiers/02-均衡.jpeg", "png": "tiers-png/02-乖豆.png", "pose": "红围巾微笑"},
+    {"level": 3, "mode": "深度", "name": "懂豆", "source": "tiers/03-深度.jpeg", "png": "tiers-png/03-懂豆.png", "pose": "戴眼镜、胸有成竹"},
+    {"level": 4, "mode": "极致", "name": "学豆", "source": "tiers/04-极致.jpeg", "png": "tiers-png/04-学豆.png", "pose": "学士帽 + 眼镜"},
+    {"level": 5, "mode": "至尊", "name": "豆神", "source": "tiers/05-至尊.jpeg", "png": "tiers-png/05-豆神.png", "pose": "星空学士帽、发光眼"}
+  ]
+}

@@ -1,0 +1,360 @@
+/* 五档糖分进化 · 豆包皮肤 v2
+   极简大角色舞台（196px 双眼对齐 + 方案A紧贴台座融合）+ 全程彩色渐变像素矩阵滑条（干脆跨档反馈） */
+
+#db-skin-chip {
+  --chip-accent: #6366f1;
+  --chip-accent-rgb: 99, 102, 241;
+  position: fixed;
+  z-index: 2147483000;
+  display: none;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, .09);
+  background: rgba(0, 0, 0, .035);
+  color: #555862;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background .16s ease, border-color .18s ease, box-shadow .2s ease, color .16s ease;
+}
+#db-skin-chip:hover {
+  background: rgba(0, 0, 0, .07);
+  color: #1c1d20;
+}
+#db-skin-chip .db-chip-k {
+  color: #8b8d94;
+  font-weight: 400;
+}
+#db-skin-chip .db-chip-v {
+  color: var(--chip-accent);
+  font-weight: 700;
+}
+#db-skin-chip .db-chip-caret {
+  width: 0;
+  height: 0;
+  margin-left: 1px;
+  border-left: 3.5px solid transparent;
+  border-right: 3.5px solid transparent;
+  border-top: 4px solid currentColor;
+  opacity: .62;
+  transition: transform .16s ease;
+}
+#db-skin-chip.open .db-chip-caret {
+  transform: rotate(180deg);
+}
+#db-skin-chip.open {
+  background: rgba(var(--chip-accent-rgb), .12);
+  border-color: rgba(var(--chip-accent-rgb), .42);
+  box-shadow: 0 0 12px rgba(var(--chip-accent-rgb), .16);
+}
+#db-skin-chip.open .db-chip-k {
+  color: var(--chip-accent);
+}
+
+/* 浮层：仅居中档位名 + 双眼对齐大角色 + 全程彩色渐变像素滑条 */
+#db-skin-popover {
+  --db-bg: #1e1f22;
+  --db-accent-rgb: 99, 102, 241;
+  --db-accent-hex: #6366f1;
+  --db-rider-size: 196px;
+
+  position: fixed;
+  z-index: 2147483001;
+  display: none;
+  width: 348px;
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+  padding: 18px 20px 20px;
+  border-radius: 18px;
+  background: var(--db-bg);
+  border: 1px solid rgba(var(--db-accent-rgb), .24);
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, .5),
+    0 0 28px rgba(var(--db-accent-rgb), .14),
+    inset 0 1px 0 rgba(255, 255, 255, .07);
+  color: #ececef;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+  transform-origin: bottom right;
+  animation: db-pop-in .18s cubic-bezier(.22, 1, .36, 1);
+}
+#db-skin-popover.below {
+  transform-origin: top right;
+}
+#db-skin-popover.open {
+  display: block;
+}
+#db-skin-popover * {
+  box-sizing: border-box;
+}
+@keyframes db-pop-in {
+  from { opacity: 0; transform: translateY(6px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 背景柔和氛围光（随滑条实时连续渐变） */
+#db-skin-popover .db-ambient {
+  position: absolute;
+  inset: -24px -18px 20px;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 70% 58% at 50% 62%,
+    rgba(var(--db-accent-rgb), .22) 0%,
+    rgba(var(--db-accent-rgb), .06) 52%,
+    transparent 78%
+  );
+  z-index: 0;
+}
+
+/* 顶部居中档位名 */
+#db-skin-popover .db-head {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+}
+#db-skin-popover .db-tier-name {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  color: var(--db-accent-hex);
+  line-height: 1;
+  text-shadow: 0 0 18px rgba(var(--db-accent-rgb), .45);
+}
+#db-skin-popover .db-tier-name.crisp-enter {
+  animation: db-title-snap .14s cubic-bezier(.2, .95, .3, 1);
+}
+@keyframes db-title-snap {
+  0% { opacity: .25; transform: translateY(4px) scale(.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 方案 A：大角色舞台下沉贴紧滑条后方，零黑缝、零遮挡 */
+#db-skin-popover .db-rider-stage {
+  position: relative;
+  z-index: 2;
+  height: calc(var(--db-rider-size) - 6px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin: 2px 0 -7px;
+  pointer-events: none;
+}
+#db-skin-popover .db-rider-img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--db-rider-size);
+  height: var(--db-rider-size);
+  margin-left: calc(var(--db-rider-size) / -2);
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .34));
+  opacity: 0;
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, rgba(0, 0, 0, .22) 96%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, rgba(0, 0, 0, .22) 96%, rgba(0, 0, 0, 0) 100%);
+  transition: opacity .115s cubic-bezier(.2, .9, .3, 1);
+  will-change: opacity;
+}
+#db-skin-popover .db-rider-img.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+/* 能量台座上升光雾 + 跨档瞬时充能脉冲 */
+#db-skin-popover .db-horizon-glow {
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  bottom: 18px;
+  height: 44px;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 78% 100% at 50% 100%,
+    rgba(var(--db-accent-rgb), .34) 0%,
+    rgba(var(--db-accent-rgb), .12) 48%,
+    transparent 82%
+  );
+  filter: blur(6px);
+  transform-origin: center bottom;
+}
+#db-skin-popover .db-horizon-glow.pulse {
+  animation: db-horizon-pulse .26s cubic-bezier(.22, 1, .36, 1);
+}
+@keyframes db-horizon-pulse {
+  0% { opacity: .9; transform: scaleY(1); }
+  35% { opacity: 1; transform: scaleY(1.42) scaleX(1.06); filter: blur(8px) brightness(1.38); }
+  100% { opacity: .9; transform: scaleY(1); }
+}
+
+/* 滑条交互区（压在角色前方，100% 无遮挡） */
+#db-skin-popover .db-slider-zone {
+  position: relative;
+  z-index: 5;
+  padding: 0;
+  touch-action: none;
+  outline: none;
+}
+#db-skin-popover .db-track {
+  position: relative;
+  height: 26px;
+  border-radius: 7px;
+  background: #25262b;
+  box-shadow:
+    0 -2px 12px rgba(0, 0, 0, .38),
+    0 0 18px rgba(var(--db-accent-rgb), .18),
+    inset 0 1px 2px rgba(0, 0, 0, .45),
+    inset 0 0 0 .5px rgba(255, 255, 255, .12);
+  cursor: grab;
+  touch-action: none;
+  isolation: isolate;
+}
+#db-skin-popover .db-track.dragging {
+  cursor: grabbing;
+}
+#db-skin-popover .db-fill-clip {
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+#db-skin-popover .db-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  border-radius: 7px;
+  opacity: .44;
+  will-change: width, background;
+}
+#db-skin-popover .db-fx-canvas {
+  position: absolute;
+  inset: 1px;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  border-radius: 6px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* 5 个刻度点 + 跨档视觉咔哒闪亮脉冲 */
+#db-skin-popover .db-ticks {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+#db-skin-popover .db-tick-dot {
+  position: absolute;
+  top: 50%;
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  background: rgba(255, 255, 255, .28);
+  transition: background .14s ease;
+}
+#db-skin-popover .db-tick-dot.passed {
+  background: rgba(255, 255, 255, .62);
+}
+#db-skin-popover .db-tick-dot.ping {
+  animation: db-tick-ping .24s cubic-bezier(.2, 1.3, .36, 1);
+}
+@keyframes db-tick-ping {
+  0% { transform: translate(-50%, -50%) scale(1); background: #fff; box-shadow: 0 0 0 0 rgba(255, 255, 255, .85); }
+  45% { transform: translate(-50%, -50%) scale(2.15); background: #fff; box-shadow: 0 0 10px 2px rgba(255, 255, 255, .75); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Claude 风格纯白竖条胶囊手柄 + 跨档轻弹反馈 */
+#db-skin-popover .db-thumb {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 10px;
+  width: 20px;
+  height: 26px;
+  border-radius: 7px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 .5px rgba(255, 255, 255, .45),
+    0 2px 8px rgba(0, 0, 0, .44),
+    0 0 16px rgba(var(--db-accent-rgb), .58);
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform .1s cubic-bezier(.22, 1.4, .36, 1);
+  pointer-events: none;
+  will-change: left, transform;
+}
+#db-skin-popover .db-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 6px 8px;
+  border-radius: 2px;
+  background: rgba(30, 31, 34, .22);
+}
+#db-skin-popover .db-track.dragging .db-thumb {
+  transform: translate(-50%, -50%) scale(1.06, 1.09);
+}
+#db-skin-popover .db-thumb.bump {
+  animation: db-thumb-bump .14s cubic-bezier(.2, 1.45, .35, 1);
+}
+@keyframes db-thumb-bump {
+  0% { transform: translate(-50%, -50%) scale(1.06, 1.09); }
+  45% { transform: translate(-50%, -50%) scale(1.15, 1.18); }
+  100% { transform: translate(-50%, -50%) scale(1.06, 1.09); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #db-skin-popover,
+  #db-skin-popover .db-rider-img,
+  #db-skin-popover .db-tier-name,
+  #db-skin-popover .db-horizon-glow,
+  #db-skin-popover .db-tick-dot,
+  #db-skin-popover .db-thumb {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* 宿主深色主题下的胶囊自适应 */
+html[data-theme="dark"] #db-skin-chip,
+html[data-color-mode="dark"] #db-skin-chip {
+  background: rgba(255, 255, 255, .07);
+  border-color: rgba(255, 255, 255, .13);
+  color: #cfd3de;
+}
+html[data-theme="dark"] #db-skin-chip:hover,
+html[data-color-mode="dark"] #db-skin-chip:hover {
+  background: rgba(255, 255, 255, .13);
+  color: #fff;
+}
+html[data-theme="dark"] #db-skin-chip .db-chip-k,
+html[data-color-mode="dark"] #db-skin-chip .db-chip-k {
+  color: #9aa0ad;
+}
+html[data-theme="dark"] #db-skin-chip.open,
+html[data-color-mode="dark"] #db-skin-chip.open {
+  background: rgba(var(--chip-accent-rgb), .18);
+  border-color: rgba(var(--chip-accent-rgb), .52);
+  box-shadow: 0 0 12px rgba(var(--chip-accent-rgb), .2);
+}
+html[data-theme="dark"] #db-skin-chip.open .db-chip-k,
+html[data-color-mode="dark"] #db-skin-chip.open .db-chip-k {
+  color: var(--chip-accent);
+}

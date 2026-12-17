@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>豆包 · 五档糖分进化 皮肤装配稿</title>
+<style>
+  :root{
+    --blue:#2f7cf6;
+    --blue-soft:#eaf2ff;
+    --ink:#1c1d20;
+    --muted:#8b8d94;
+    --line:#e6e7eb;
+    --card:#ffffff;
+    --bg:#f5f6f8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:#15161a;
+    display:flex;align-items:center;justify-content:center;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+  }
+  .window{
+    position:relative;
+    width:min(96vw,980px);
+    height:min(96vh,980px);
+    background:linear-gradient(180deg,#ffffff 0%,#f8f9fb 100%);
+    border-radius:30px;
+    box-shadow:0 30px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.06);
+    overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .titlebar{
+    height:46px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 20px;color:#9a9ca3;font-size:13px;
+    border-bottom:1px solid rgba(0,0,0,.04);
+  }
+  .dots{display:flex;gap:7px}
+  .dots i{width:11px;height:11px;border-radius:50%;display:block;background:#e1e3e8}
+  .titlebar .tag{letter-spacing:.5px}
+  .stage{
+    flex:1;position:relative;display:flex;align-items:center;justify-content:center;
+    padding:10px 24px 0;min-height:0;
+  }
+  .halo{
+    position:absolute;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,rgba(47,124,246,.12) 0%,rgba(47,124,246,0) 68%);
+    top:50%;left:50%;transform:translate(-50%,-54%);
+    transition:background .35s ease, transform .35s ease;
+    pointer-events:none;
+  }
+  .mascot-wrap{
+    position:relative;
+    width:min(46vh,400px);height:min(46vh,400px);
+    display:flex;align-items:center;justify-content:center;
+    pointer-events:none;
+  }
+  .mascot{
+    max-width:100%;max-height:100%;
+    object-fit:contain;
+    filter:drop-shadow(0 18px 26px rgba(0,0,0,.10));
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 84%,rgba(0,0,0,0) 100%);
+    mask-image:linear-gradient(to bottom,#000 0%,#000 84%,rgba(0,0,0,0) 100%);
+    transition:transform .22s cubic-bezier(.2,.9,.25,1.2), opacity .16s ease;
+    will-change:transform,opacity;
+  }
+  .mascot.swap{transform:scale(.94) translateY(4px);opacity:.2}
+  .level-pill{
+    position:absolute;top:18px;right:22px;
+    display:flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.86);border:1px solid rgba(0,0,0,.05);
+    padding:7px 12px;border-radius:999px;font-size:13px;color:#5a5d66;
+    box-shadow:0 4px 14px rgba(0,0,0,.05);
+    backdrop-filter:blur(8px);
+  }
+  .level-pill b{color:var(--ink);font-weight:600}
+  .level-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(47,124,246,.15)}
+
+  .composer-area{padding:0 22px 22px}
+  .composer{
+    background:var(--card);
+    border:1px solid rgba(0,0,0,.07);
+    border-radius:26px;
+    box-shadow:0 10px 34px rgba(15,23,42,.08);
+    padding:14px 16px 12px;
+  }
+  .slider-block{padding:2px 2px 12px;border-bottom:1px solid var(--line);margin-bottom:10px}
+  .slider-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+  .slider-head .label{font-size:12px;color:var(--muted)}
+  .slider-head .tier-name{font-size:19px;font-weight:700;letter-spacing:.5px;transition:color .2s}
+  .slider-head .tier-name small{font-size:12px;font-weight:500;color:var(--muted);margin-left:8px;letter-spacing:0}
+  .track-area{position:relative;height:46px;touch-action:none;cursor:pointer;user-select:none}
+  .track{
+    position:absolute;left:10px;right:10px;top:14px;height:6px;border-radius:99px;
+    background:#e3e5ea;
+  }
+  .fill{
+    position:absolute;left:0;top:0;height:100%;border-radius:99px;
+    background:linear-gradient(90deg,#7fb0ff,#2f7cf6);
+    transition:width .18s ease;
+  }
+  .ticks{position:absolute;left:10px;right:10px;top:13px;height:8px}
+  .tick{
+    position:absolute;top:0;width:8px;height:8px;margin-left:-4px;border-radius:50%;
+    background:#c9ccd3;transition:background .18s, transform .18s;
+  }
+  .tick.on{background:var(--blue);transform:scale(1.05)}
+  .thumb{
+    position:absolute;top:3px;width:28px;height:28px;margin-left:-14px;border-radius:50%;
+    background:#fff;border:5px solid var(--blue);
+    box-shadow:0 4px 12px rgba(47,124,246,.32);
+    transition:left .18s ease, transform .15s ease;
+    pointer-events:none;
+  }
+  .track-area.dragging .thumb{transform:scale(1.08);transition:left .05s linear}
+  .names{display:flex;justify-content:space-between;padding:0 4px;margin-top:2px}
+  .name{
+    width:20%;text-align:center;font-size:12.5px;color:#9295a0;padding:4px 0;border:0;background:none;cursor:pointer;
+    font-family:inherit;transition:color .18s,font-weight .18s, transform .18s;
+  }
+  .name.on{color:var(--blue);font-weight:700;transform:translateY(-1px)}
+
+  .prompt-row{display:flex;align-items:flex-start;gap:10px;padding:2px 2px 8px;min-height:52px}
+  .prompt-row .placeholder{flex:1;color:#9a9ca3;font-size:15.5px;line-height:24px;padding-top:2px}
+  .prompt-row .arrow{
+    flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:0;
+    background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 14px rgba(47,124,246,.32);cursor:pointer;
+  }
+  .bottombar{display:flex;align-items:center;justify-content:space-between;padding:0 2px}
+  .more{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:#696c75;background:#f4f5f7;border:0;border-radius:999px;padding:7px 11px;cursor:pointer;font-family:inherit}
+  .more .plus{width:16px;height:16px;border-radius:50%;background:#d9dbe2;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:1}
+  .model-chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#5f626b;background:#f4f5f7;border-radius:999px;padding:6px 12px}
+  .model-chip .swatch{width:14px;height:14px;border-radius:50%;background:conic-gradient(#2f7cf6 0 33%,#18c29c 0 66%,#f4a63a 0);display:inline-block}
+  .model-chip b{font-weight:600;color:#33353b}
+  .hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-size:11px;color:#b3b6be;letter-spacing:.4px;pointer-events:none}
+  @media (max-width:640px){
+    .window{border-radius:0;width:100vw;height:100vh}
+    .mascot-wrap{width:min(42vh,330px);height:min(42vh,330px)}
+  }
+</style>
+</head>
+<body>
+  <div class="window" id="window">
+    <div class="titlebar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="tag">豆包 · 五档糖分进化 皮肤装配稿</div>
+      <div style="width:45px"></div>
+    </div>
+
+    <div class="stage">
+      <div class="halo" id="halo"></div>
+      <div class="level-pill"><span class="dot"></span><span>当前档位</span><b id="pillName">乖豆</b><span>·</span><span id="pillMode">均衡</span></div>
+      <div class="mascot-wrap">
+        <img class="mascot" id="mascot" alt="豆包形象" src="../tiers-png/02-乖豆.png" draggable="false" />
+      </div>
+    </div>
+
+    <div class="composer-area">
+      <div class="composer">
+        <div class="slider-block">
+          <div class="slider-head">
+            <span class="label">思考强度 · 五档糖分</span>
+            <span class="tier-name" id="tierName">乖豆<small id="tierMode">均衡</small></span>
+          </div>
+          <div class="track-area" id="trackArea" role="slider" aria-valuemin="0" aria-valuemax="4" aria-valuenow="1" tabindex="0">
+            <div class="track"><div class="fill" id="fill"></div></div>
+            <div class="ticks" id="ticks"></div>
+            <div class="thumb" id="thumb"></div>
+          </div>
+          <div class="names" id="names"></div>
+        </div>
+
+        <div class="prompt-row">
+          <div class="placeholder" contenteditable="true" spellcheck="false" aria-label="输入消息">发消息或输入 / 选择技能…</div>
+          <button class="arrow" aria-label="发送">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M12 5l-6 6M12 5l6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <div class="bottombar">
+          <button class="more"><span class="plus">+</span>更多</button>
+          <span class="model-chip"><span class="swatch"></span>豆包 · <b id="chipMode">均衡</b></span>
+        </div>
+      </div>
+    </div>
+    <div class="hint">← → 或拖动滑块切换档位</div>
+  </div>
+
+<script>
+const tiers = [
+  {name:"呆豆", mode:"较快", file:"../tiers-png/01-呆豆.png", halo:"rgba(255,196,84,.18)"},
+  {name:"乖豆", mode:"均衡", file:"../tiers-png/02-乖豆.png", halo:"rgba(47,124,246,.13)"},
+  {name:"懂豆", mode:"深度", file:"../tiers-png/03-懂豆.png", halo:"rgba(47,124,246,.16)"},
+  {name:"学豆", mode:"极致", file:"../tiers-png/04-学豆.png", halo:"rgba(244,166,58,.17)"},
+  {name:"豆神", mode:"至尊", file:"../tiers-png/05-豆神.png", halo:"rgba(123,97,255,.20)"}
+];
+let current = 1;
+
+const mascot=document.getElementById("mascot");
+const tierName=document.getElementById("tierName");
+const tierMode=document.getElementById("tierMode");
+const pillName=document.getElementById("pillName");
+const pillMode=document.getElementById("pillMode");
+const chipMode=document.getElementById("chipMode");
+const fill=document.getElementById("fill");
+const thumb=document.getElementById("thumb");
+const ticks=document.getElementById("ticks");
+const names=document.getElementById("names");
+const trackArea=document.getElementById("trackArea");
+const halo=document.getElementById("halo");
+
+// build ticks & names
+tiers.forEach((t,i)=>{
+  const tick=document.createElement("span");
+  tick.className="tick"; tick.style.left=(i*25)+"%"; ticks.appendChild(tick);
+  const b=document.createElement("button");
+  b.className="name"; b.type="button"; b.textContent=t.name;
+  b.addEventListener("click",()=>setTier(i));
+  names.appendChild(b);
+});
+
+let swapTimer=null;
+function setTier(i, immediate){
+  i=Math.max(0,Math.min(tiers.length-1,i));
+  if(i===current && !immediate) return;
+  current=i;
+  const t=tiers[i];
+  // text
+  tierName.childNodes[0].nodeValue=t.name;
+  tierMode.textContent=t.mode;
+  pillName.textContent=t.name;
+  pillMode.textContent=t.mode;
+  chipMode.textContent=t.mode;
+  // slider
+  fill.style.width=(i*25)+"%";
+  thumb.style.left=(i*25)+"%";
+  [...ticks.children].forEach((el,k)=>el.classList.toggle("on",k<=i));
+  [...names.children].forEach((el,k)=>el.classList.toggle("on",k===i));
+  trackArea.setAttribute("aria-valuenow",String(i));
+  halo.style.background=`radial-gradient(circle,${t.halo} 0%, rgba(255,255,255,0) 68%)`;
+  // image
+  if(immediate){ mascot.src=t.file; return; }
+  clearTimeout(swapTimer);
+  mascot.classList.add("swap");
+  swapTimer=setTimeout(()=>{
+    mascot.src=t.file;
+    const done=()=>{ mascot.classList.remove("swap"); mascot.removeEventListener("load",done); };
+    mascot.addEventListener("load",done);
+    setTimeout(done,180);
+  },140);
+}
+
+function tierFromPointer(clientX){
+  const r=trackArea.getBoundingClientRect();
+  const pad=10; // track inset
+  const x=Math.max(0,Math.min(r.width-2*pad, clientX-r.left-pad));
+  return Math.round((x/(r.width-2*pad))*(tiers.length-1));
+}
+let dragging=false;
+trackArea.addEventListener("pointerdown",e=>{
+  dragging=true; trackArea.classList.add("dragging"); trackArea.setPointerCapture(e.pointerId);
+  setTier(tierFromPointer(e.clientX));
+});
+trackArea.addEventListener("pointermove",e=>{ if(dragging) setTier(tierFromPointer(e.clientX)); });
+["pointerup","pointercancel"].forEach(ev=>trackArea.addEventListener(ev,()=>{dragging=false;trackArea.classList.remove("dragging");}));
+window.addEventListener("keydown",e=>{
+  if(e.key==="ArrowLeft"){ e.preventDefault(); setTier(current-1); }
+  if(e.key==="ArrowRight"){ e.preventDefault(); setTier(current+1); }
+  if(/^[1-5]$/.test(e.key)) setTier(Number(e.key)-1);
+});
+// placeholder text behavior
+document.querySelector(".placeholder").addEventListener("focus",function(){
+  if(this.textContent.includes("发消息或输入")){ this.textContent=""; }
+});
+setTier(1,true);
+</script>
+</body>
+</html>
