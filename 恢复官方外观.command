@@ -32,5 +32,5 @@ fi
 open -a "/Applications/Doubao.app"
 cat <<'EOF'
 
-已移除实验开关。若已加载过扩展，可打开 doubao://extensions 在「五档糖分进化 · 豆包皮肤」卡片上点「移除」，即可彻底恢复官方外观。
+已移除实验开关。若已加载过扩展，可打开 doubaoapp://extensions 在「五档糖分进化 · 豆包皮肤」卡片上点「移除」，即可恢复官方外观。
 EOF
