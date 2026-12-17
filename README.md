@@ -4,6 +4,18 @@
 
 一个为 **豆包桌面端（macOS）** 打造的轻量级 Manifest V3 扩展，在聊天输入框旁添加「思考强度」五档糖分进化胶囊与交互式像素矩阵滑块。
 
+---
+
+## 实现原理（为什么要在豆包里装扩展？）
+
+1. **豆包桌面端本质是定制版 Chromium 浏览器**：它的对话界面运行在内置浏览器的本地页面中（如 `chrome://doubao-chat/`、`chrome://doubao-agent-task/` 等）。
+2. **外挂扩展，不改官方本体**：本插件不会修改 `Doubao.app` 安装包内的任何文件（避免破坏 macOS 应用签名或随更新失效），而是利用 Chromium 原生扩展机制，在页面加载时通过 `content.js` 和 `content.css` 动态挂载胶囊按钮、五档立绘与交互滑条。
+3. **为什么需要手动点一次「加载已解压的扩展程序」**：
+   - `安装五档糖分皮肤.command` 会先向 `~/Library/Application Support/Doubao/Local State` 写入 `extensions-on-chrome-urls` 实验开关，允许扩展注入豆包内部页面。
+   - 但 Chromium 安全机制**禁止外部脚本直接修改 `Preferences` / `Secure Preferences` 来静默安装未打包扩展**，因此最后一步必须由用户在扩展管理页手动授权加载一次。一旦加载成功，后续打开豆包会自动生效；随时点「移除」即可 100% 恢复官方外观。
+
+---
+
 ## 档位一览
 
 | 档位 | 名称 | 资源文件 |
@@ -16,6 +28,8 @@
 
 支持鼠标拖拽、点击切换，以及键盘快捷键：`1`–`5`、`←`/`→`/`↑`/`↓`、`Home`/`End`、`Esc` 关闭浮层。
 
+---
+
 ## 目录结构
 
 ```text
@@ -26,25 +40,44 @@
 ├── 安装五档糖分皮肤.command        # macOS 豆包桌面端一键开启扩展权限并引导安装
 ├── 恢复官方外观.command            # macOS 豆包桌面端移除实验开关
 ├── tiers.json                     # 档位元数据配置
+├── AGENTS.md                      # 给 AI Agent 的执行与提示规范
 ├── LICENSE
 └── README.md
 ```
 
-## 安装使用（macOS 豆包桌面端）
+---
 
-1. 双击运行根目录下的 **`安装五档糖分皮肤.command`**（脚本会自动退出豆包、备份 `Local State` 并开启 `extensions-on-chrome-urls` 实验开关，同时复制 `skin-ui/extension` 路径到剪贴板）。
-2. 在弹出的 `doubaoapp://extensions` 页面右上角开启 **「开发者模式」**。
-3. 点击 **「加载已解压的扩展程序」**，按 `Command + Shift + G` 并粘贴路径，选中 `skin-ui/extension` 文件夹即可。
-4. 完成后回到豆包对话窗口（若页面未自动刷新，可完全退出豆包后重开）。
+## 操作说明（macOS 豆包桌面端）
 
-> **注意事项**：
-> - **请勿删除 `skin-ui/extension` 目录**：豆包加载的是未打包扩展的本地路径，删除会导致扩展失效。
-> - **为什么最后一步需要手动点击**：Chromium 安全机制不允许脚本直接向 `Preferences` / `Secure Preferences` 写入未打包扩展，因此必须在扩展管理页手动授权加载一次。
-> - **多 Profile 情况**：若豆包存在多个登录账号/Profile，请确保是在当前正在使用的豆包窗口打开扩展页进行加载。
+1. **运行安装脚本**：双击仓库根目录下的 **`安装五档糖分皮肤.command`**（脚本会自动退出豆包、备份 `Local State`、开启 `extensions-on-chrome-urls` 开关，重启豆包打开 `doubaoapp://extensions`，并将 `skin-ui/extension` 路径复制到剪贴板）。
+2. **开启开发者模式**：在打开的「扩展程序」页面右上角，打开 **「开发者模式」** 开关。
+3. **加载扩展文件夹**：点击左上角 **「加载已解压的扩展程序」**，在弹出的文件选择框中按 `Command + Shift + G`，然后按 `Command + V` 粘贴路径并回车，选中 `extension` 文件夹后点击「选择」。
+4. **验证生效**：回到豆包对话窗口，输入框上方/右侧会出现「思考强度」胶囊。如果旧标签页没立即显示，请完全退出豆包（`Command + Q`）后重新打开。
+
+> **重要注意事项**：
+> - **不要删除 `skin-ui/extension` 目录**：豆包加载的是未打包扩展的原始磁盘路径，删除或移动该文件夹会导致皮肤失效。
+> - **多 Profile 账号注意**：如果豆包有多个 Profile（如 `Default`、`Profile 1`、`Profile 2`），请务必在**当前正在登录使用的那个豆包窗口**打开扩展页进行加载。
+
+---
 
 ## 恢复官方外观
-1. 在 `doubao://extensions`（或 `doubaoapp://extensions`）页面找到「五档糖分进化 · 豆包皮肤」，点击 **「移除」**。
-2. 双击根目录下的 **`恢复官方外观.command`** 清理 `Local State` 中的实验开关。
+
+1. 在豆包中打开 `doubao://extensions`（或 `doubaoapp://extensions`），找到 **「五档糖分进化 · 豆包皮肤」**，点击 **「移除」**。
+2. 双击运行根目录下的 **`恢复官方外观.command`**，清理 `Local State` 中的 `extensions-on-chrome-urls` 实验开关。
+
+---
+
+## 给 AI Agent / 自动化工具的执行说明
+
+如果你是拉取本仓库并帮用户安装本插件的 AI Agent，**在执行完安装脚本后，禁止只输出“已运行脚本”或默默结束**，你**必须**在给用户的回复中清晰展示以下 4 项内容：
+
+1. **简要原理**：说明本插件通过豆包内置 Chromium 的 MV3 扩展动态注入 UI（不改官方安装包、不改变真实思考长度），以及为什么脚本无法绕过 Chromium 安全限制自动落库扩展。
+2. **当前已完成的操作**：说明已开启 `Local State` 中的 `extensions-on-chrome-urls` 并打开了 `doubaoapp://extensions`（扩展路径已复制到剪贴板）。
+3. **用户必须手动点击的步骤**：
+   - 在当前正在使用的豆包窗口打开的扩展页右上角，打开 **「开发者模式」**；
+   - 点击 **「加载已解压的扩展程序」**，按 `Command + Shift + G` → `Command + V` 粘贴 `skin-ui/extension` 路径 → 回车并点「选择」；
+   - 完成后回到对话窗口（如未立即出现，按 `Command + Q` 完全退出豆包后重开）。
+4. **保留目录提醒**：明确告知用户**不要删除克隆下来的 `skin-ui/extension` 目录**。
 
 ## License
 MIT
